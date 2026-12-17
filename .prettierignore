@@ -1,0 +1,5 @@
+# Bu satırdaki iç içe öğeler bilerek tek satırda; biçimlendirici boşluk eklerse sayfa değişir.
+kaynak/sayfa.html
+index.html
+*.html
+node_modules/

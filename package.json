@@ -1,0 +1,14 @@
+{
+  "name": "mizrapp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "derle": "node araclar/derle.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3"
+  }
+}
