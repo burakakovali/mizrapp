@@ -7030,6 +7030,16 @@ const DRS_TABS = {
   yildiz: [["dizi", "Tonun akorları (I–vi–IV–V)"]],
   armoni: [["dizi", "Akor dizisi arpej (I–vi–IV–V)"]],
 };
+// Öneriyle katkıda bulunanlar: bölüm anahtarı -> [ad, katkı]. İlgili bölümün altında gösterilir.
+const KATKI = {
+  drs: [["Burak K.", "derslerin altında otomatik tab ile çalışma fikri"]],
+};
+function katkiUI(key) {
+  const list = KATKI[key];
+  return list && list.length
+    ? `<p class="katki"><b>Katkıda bulunanlar:</b> ${list.map(([ad, ne]) => `${ad} <small>(${ne})</small>`).join(", ")}</p>`
+    : "";
+}
 function drsLoad() {
   try {
     const t = JSON.parse(localStorage.getItem("riffDers") || "null");
@@ -7359,7 +7369,7 @@ function drsUI() {
     list.length > 1
       ? `<div class="chips" style="margin-bottom:10px">${list.map(([k, n]) => `<button data-drsk="${k}" aria-pressed="${k === drsKind(st.tab)}">${n}</button>`).join("")}</div>`
       : ""
-  }<p class="pick-label" style="margin:0 0 6px">${r.n}</p><div class="rftabw drstab">${svg}</div><p class="fd" style="margin:8px 0 0">${r.sty}${isAltTuning() ? " Tab şu anki akort düzenine göre yazıldı." : ""}</p><div class="actions"><button class="play" data-drs="go">${PLAY_ICON}Riff çalışmasında aç</button></div><p class="hint" style="margin:6px 0 0">Orada yavaş tempodan başlayıp hızlanabilir, mikrofonla doğru çalıp çalmadığını görebilirsin.</p></section>`;
+  }<p class="pick-label" style="margin:0 0 6px">${r.n}</p><div class="rftabw drstab">${svg}</div><p class="fd" style="margin:8px 0 0">${r.sty}${isAltTuning() ? " Tab şu anki akort düzenine göre yazıldı." : ""}</p><div class="actions"><button class="play" data-drs="go">${PLAY_ICON}Riff çalışmasında aç</button></div><p class="hint" style="margin:6px 0 0">Orada yavaş tempodan başlayıp hızlanabilir, mikrofonla doğru çalıp çalmadığını görebilirsin.</p>${katkiUI("drs")}</section>`;
 }
 function drsClick(el) {
   const d = el.dataset;
