@@ -137,7 +137,7 @@ function applyTuning() {
     );
   } catch (t) {}
 }
-const APP_VERSION = "0.21.0",
+const APP_VERSION = "0.21.1",
   THEMES = [
     ["auto", "Otomatik"],
     ["light", "Açık"],
@@ -186,7 +186,7 @@ function aboutShow() {
       (e.target === t || e.target.closest("[data-aclose]")) && aboutHide();
     })),
     (document.getElementById("about").innerHTML =
-      `<div class="ahead">${LOGO_SVG}<h2 id="aboutT">Mizrapp</h2><p class="ver">Sürüm 0.21.0</p></div>\n  <p>Gitar için hepsi bir arada, ücretsiz çalışma aracı: akorlar, tuner, sap ve teori, günlük pratik, riff, looper, efektler ve gitar bakımı.</p>\n  <p><b>Geliştiren:</b> Burak Akovalı<br>© 2026 Burak Akovalı. Tüm hakları saklıdır.</p>\n  <p>Ücretsiz ve reklamsızdır. Kişisel veri toplamaz; ayarların yalnızca bu cihazda saklanır. Kaç kişinin kullandığını görmek için çerez kullanmayan, kişiyi tanımayan bir ziyaret sayacı kullanılır. Mikrofon sadece tuner, looper, Dinle ya da efekt laboratuvarındaki canlı giriş açıkken, cihaz içinde kullanılır. Looper'daki döngü yalnızca bellekte tutulur; dosyaya kaydedilmez. Dinle ve Backing track bölümlerinde seçtiğin ses ve MIDI dosyaları da cihazında işlenir. Hiçbir ses ya da dosya hiçbir yere gönderilmez.</p>\n  <p><b>İletişim:</b> <a href="mailto:mizrapp.destek@gmail.com">mizrapp.destek@gmail.com</a></p>\n  <p><a href="kosullar.html" target="_blank" rel="noopener">Kullanım koşulları</a> · <a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik politikası</a></p>\n  <p class="lic">Yazı tipleri: Bricolage Grotesque ve Atkinson Hyperlegible, SIL Open Font License (OFL) ile lisanslıdır. Nota simgeleri Bravura yazı tipinden alınmıştır (© Steinberg Media Technologies GmbH, OFL; VexFlow, MIT Lisansı). Ekranı açık tutma yedeği NoSleep.js (© Rich Tibbett, MIT Lisansı) medyasını kullanır.</p>\n  <button class="aclose" data-aclose="1">Kapat</button>`),
+      `<div class="ahead">${LOGO_SVG}<h2 id="aboutT">Mizrapp</h2><p class="ver">Sürüm 0.21.1</p></div>\n  <p>Gitar için hepsi bir arada, ücretsiz çalışma aracı: akorlar, tuner, sap ve teori, günlük pratik, riff, looper, efektler ve gitar bakımı.</p>\n  <p><b>Geliştiren:</b> Burak Akovalı<br>© 2026 Burak Akovalı. Tüm hakları saklıdır.</p>\n  <p>Ücretsiz ve reklamsızdır. Kişisel veri toplamaz; ayarların yalnızca bu cihazda saklanır. Kaç kişinin kullandığını görmek için çerez kullanmayan, kişiyi tanımayan bir ziyaret sayacı kullanılır. Mikrofon sadece tuner, looper, Dinle ya da efekt laboratuvarındaki canlı giriş açıkken, cihaz içinde kullanılır. Looper'daki döngü yalnızca bellekte tutulur; dosyaya kaydedilmez. Dinle ve Backing track bölümlerinde seçtiğin ses ve MIDI dosyaları da cihazında işlenir. Hiçbir ses ya da dosya hiçbir yere gönderilmez.</p>\n  <p><b>İletişim:</b> <a href="mailto:mizrapp.destek@gmail.com">mizrapp.destek@gmail.com</a></p>\n  <p><a href="kosullar.html" target="_blank" rel="noopener">Kullanım koşulları</a> · <a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik politikası</a></p>\n  <p class="lic">Yazı tipleri: Bricolage Grotesque ve Atkinson Hyperlegible, SIL Open Font License (OFL) ile lisanslıdır. Nota simgeleri Bravura yazı tipinden alınmıştır (© Steinberg Media Technologies GmbH, OFL; VexFlow, MIT Lisansı). Ekranı açık tutma yedeği NoSleep.js (© Rich Tibbett, MIT Lisansı) medyasını kullanır.</p>\n  <button class="aclose" data-aclose="1">Kapat</button>`),
     t.classList.add("on"));
   const e = t.querySelector(".aclose");
   e && e.focus();
@@ -7030,14 +7030,16 @@ const DRS_TABS = {
   yildiz: [["dizi", "Tonun akorları (I–vi–IV–V)"]],
   armoni: [["dizi", "Akor dizisi arpej (I–vi–IV–V)"]],
 };
-// Öneriyle katkıda bulunanlar: bölüm anahtarı -> [ad, katkı]. İlgili bölümün altında gösterilir.
-const KATKI = {
-  drs: [["Burak Kemha", "derslerin altında otomatik tab ile çalışma fikri"]],
-};
-function katkiUI(key) {
-  const list = KATKI[key];
-  return list && list.length
-    ? `<p class="katki"><b>Katkıda bulunanlar:</b> ${list.map(([ad, ne]) => `${ad} <small>(${ne})</small>`).join(", ")}</p>`
+// Öneriyle katkıda bulunanlar: [ad, katkı]. Ana sayfanın en altında tek bir yerde gösterilir.
+const KATKI = [
+  [
+    "Burak Kemha",
+    "derslerin altındaki Çalış bölümü ve beşli çember alıştırmaları fikri",
+  ],
+];
+function katkiUI() {
+  return KATKI.length
+    ? `<section class="card katki"><h2 class="sub">Katkıda bulunanlar</h2><p class="fd" style="margin:0 0 8px">Önerileriyle Mizrapp'ı geliştirenler. Senin de bir fikrin varsa <a href="mailto:mizrapp.destek@gmail.com">mizrapp.destek@gmail.com</a> adresine yazabilirsin.</p><ul>${KATKI.map(([ad, ne]) => `<li><b>${ad}</b>: ${ne}</li>`).join("")}</ul></section>`
     : "";
 }
 function drsLoad() {
@@ -7369,7 +7371,7 @@ function drsUI() {
     list.length > 1
       ? `<div class="chips" style="margin-bottom:10px">${list.map(([k, n]) => `<button data-drsk="${k}" aria-pressed="${k === drsKind(st.tab)}">${n}</button>`).join("")}</div>`
       : ""
-  }<p class="pick-label" style="margin:0 0 6px">${r.n}</p><div class="rftabw drstab">${svg}</div><p class="fd" style="margin:8px 0 0">${r.sty}${isAltTuning() ? " Tab şu anki akort düzenine göre yazıldı." : ""}</p><div class="actions"><button class="play" data-drs="go">${PLAY_ICON}Riff çalışmasında aç</button></div><p class="hint" style="margin:6px 0 0">Orada yavaş tempodan başlayıp hızlanabilir, mikrofonla doğru çalıp çalmadığını görebilirsin.</p>${katkiUI("drs")}</section>`;
+  }<p class="pick-label" style="margin:0 0 6px">${r.n}</p><div class="rftabw drstab">${svg}</div><p class="fd" style="margin:8px 0 0">${r.sty}${isAltTuning() ? " Tab şu anki akort düzenine göre yazıldı." : ""}</p><div class="actions"><button class="play" data-drs="go">${PLAY_ICON}Riff çalışmasında aç</button></div><p class="hint" style="margin:6px 0 0">Orada yavaş tempodan başlayıp hızlanabilir, mikrofonla doğru çalıp çalmadığını görebilirsin.</p></section>`;
 }
 function drsClick(el) {
   const d = el.dataset;
@@ -11036,6 +11038,7 @@ function homeUI() {
       e += `<section class="card hmg hm-${t.g}"><button class="hmgh" data-gotab="${t.items[0][0]}"><span class="hmic">${HM_ICON[t.g] || ""}</span><span><b>${t.n}</b><small>${t.d}</small></span></button>\n    <div class="hmchips">${a.map((t) => `<button class="chip" data-gotab="${t}">${navFind(t).n}</button>`).join("")}${n > 0 ? `<button class="chip more" data-hmmore="${t.g}">+${n} bölüm</button>` : ""}</div></section>`;
     }),
     (e += `</div><div class="hmstart"><span class="pick-label">Uygulama açılınca</span><div class="seg" role="group" aria-label="Uygulama açılınca"><button data-hmstart="home" aria-pressed="${"home" === st.startPg}">Ana sayfa</button><button data-hmstart="last" aria-pressed="${"home" !== st.startPg}">Kaldığım yer</button></div></div><p class="hint hmfoot">Menü (☰) bütün bölümleri listeler; sık kullandığın üç bölümü menüdeki ＋ ile üst çubuğa ekleyebilirsin. Logoya dokununca bu sayfaya dönersin. <button class="link" data-about="1">Hakkında</button> · <a href="kosullar.html" target="_blank" rel="noopener">Kullanım koşulları</a> · <a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik</a></p>`),
+    (e += katkiUI()),
     e
   );
 }
@@ -19312,7 +19315,7 @@ function drawerRender() {
             .join("")}</div></div>`,
       ).join(
         "",
-      )}</div><div class="dset"><button class="dtheme" data-theme-next="1" aria-label="Görünüm: ${THEME_HINT[st.theme]}. Değiştirmek için dokun.">${THEME_ICON[st.theme]}Görünüm: ${THEMES.find((t) => t[0] === st.theme)[1]}</button><button data-lefty="1" aria-pressed="${!!st.lefty}">Solak modu: ${st.lefty ? "açık" : "kapalı"}</button><button data-wake="1" aria-pressed="${!1 !== st.wake}">Ekranı açık tut: ${!1 !== st.wake ? "açık" : "kapalı"}</button><button data-startpg="1" aria-label="Açılışta: ${"home" === st.startPg ? "ana sayfa" : "kaldığım yer"}. Değiştirmek için dokun.">Açılışta: ${"home" === st.startPg ? "Ana sayfa" : "Kaldığım yer"}</button>${canInstall() ? '<button data-inst="1">📲 Ana ekrana ekle</button>' : ""}<button data-bk="out">⬇ Yedeğini indir</button><button data-bk="in">⬆ Yedeği geri yükle</button></div><div class="dfoot"><small>Mizrapp 0.21.0</small><button data-about="1">Hakkında</button></div>`));
+      )}</div><div class="dset"><button class="dtheme" data-theme-next="1" aria-label="Görünüm: ${THEME_HINT[st.theme]}. Değiştirmek için dokun.">${THEME_ICON[st.theme]}Görünüm: ${THEMES.find((t) => t[0] === st.theme)[1]}</button><button data-lefty="1" aria-pressed="${!!st.lefty}">Solak modu: ${st.lefty ? "açık" : "kapalı"}</button><button data-wake="1" aria-pressed="${!1 !== st.wake}">Ekranı açık tut: ${!1 !== st.wake ? "açık" : "kapalı"}</button><button data-startpg="1" aria-label="Açılışta: ${"home" === st.startPg ? "ana sayfa" : "kaldığım yer"}. Değiştirmek için dokun.">Açılışta: ${"home" === st.startPg ? "Ana sayfa" : "Kaldığım yer"}</button>${canInstall() ? '<button data-inst="1">📲 Ana ekrana ekle</button>' : ""}<button data-bk="out">⬇ Yedeğini indir</button><button data-bk="in">⬆ Yedeği geri yükle</button></div><div class="dfoot"><small>Mizrapp 0.21.1</small><button data-about="1">Hakkında</button></div>`));
 }
 function tuAuto() {
   if ("tuner" !== st.tab || tu.on || tu.userOff || tu.autoBusy) return;
@@ -19530,7 +19533,7 @@ function bkOut() {
   const e = new Date(),
     a = `mizrapp-yedek-${e.getFullYear() + "-" + String(e.getMonth() + 1).padStart(2, "0") + "-" + String(e.getDate()).padStart(2, "0")}.json`,
     n = JSON.stringify(
-      { app: "mizrapp", v: "0.21.0", t: e.toISOString(), data: t },
+      { app: "mizrapp", v: "0.21.1", t: e.toISOString(), data: t },
       null,
       1,
     ),
