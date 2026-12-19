@@ -1,0 +1,31 @@
+# Her yüklemede ve her PR'da siteyi sanal telefonda ve masaüstünde açıp bütün bölümleri dener.
+name: Otomatik kontrol
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: index.html kaynak/ ile uyumlu mu?
+        run: node araclar/derle.mjs --kontrol
+      - run: npx playwright install --with-deps chromium
+      - name: Bütün bölümleri dene
+        run: npx playwright test --trace off
+      - name: Hata raporunu sakla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hata-raporu
+          path: playwright-report/
+          retention-days: 14
