@@ -57,6 +57,29 @@ test("her bölüm hatasız açılıyor ve içerik gösteriyor", async ({ page })
   }
 });
 
+test("teori derslerinde Çalış tabı oluşuyor ve Riff çalışmasında açılıyor", async ({
+  page,
+}) => {
+  const hatalar = hatalariTopla(page);
+  await page.goto("/");
+  const dersler = await page.evaluate(() =>
+    NAV.find((g) => g.g === "teori").items.map(([id, ad]) => [id, ad]),
+  );
+  for (const [id, ad] of dersler) {
+    await test.step(ad, async () => {
+      await page.evaluate((id) => goTab(id, true), id);
+      const kart = page.locator("#drsCard");
+      await expect.soft(kart, `"${ad}" dersinde Çalış kartı yok`).toBeVisible();
+      await expect.soft(kart.locator(".rfn").first()).toBeVisible();
+    });
+  }
+  await page.evaluate(() => goTab("gam", true));
+  await page.locator('[data-drs="go"]').click();
+  await expect(page.locator(".navcur small")).toContainText("Riff");
+  await expect(page.locator('select[data-rf="id"]')).toContainText("kutu");
+  expect(hatalar).toEqual([]);
+});
+
 test("menüden bir bölüme geçilebiliyor", async ({ page }) => {
   const hatalar = hatalariTopla(page);
   await page.goto("/");

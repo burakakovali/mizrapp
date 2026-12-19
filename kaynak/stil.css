@@ -2662,7 +2662,11 @@ label.dnfile {
 }
 .dfavrow {
   display: flex;
-  gap: 6px;
+  gap: 8px;
+  padding-top: 6px;
+}
+.dfavrow .dfchip {
+  position: relative;
 }
 .dfchip,
 .dfslot {
@@ -2707,6 +2711,28 @@ label.dnfile {
   border: 1px dashed var(--line);
   color: var(--muted);
   padding: 6px;
+  background: 0 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.dfchip .dfx {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  width: 22px;
+  height: 22px;
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dfchip .dfx:after {
+  content: "";
+  position: absolute;
+  inset: -6px;
 }
 .dfx {
   flex: 0 0 auto;
@@ -5773,4 +5799,15 @@ button.sm {
     gap: 16px 28px;
     align-items: start;
   }
+}
+
+.katki {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.katki b {
+  color: var(--ink);
 }
