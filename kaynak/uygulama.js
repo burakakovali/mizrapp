@@ -137,7 +137,7 @@ function applyTuning() {
     );
   } catch (t) {}
 }
-const APP_VERSION = "0.20.1",
+const APP_VERSION = "0.21.0",
   THEMES = [
     ["auto", "Otomatik"],
     ["light", "Açık"],
@@ -186,7 +186,7 @@ function aboutShow() {
       (e.target === t || e.target.closest("[data-aclose]")) && aboutHide();
     })),
     (document.getElementById("about").innerHTML =
-      `<div class="ahead">${LOGO_SVG}<h2 id="aboutT">Mizrapp</h2><p class="ver">Sürüm 0.20.1</p></div>\n  <p>Gitar için hepsi bir arada, ücretsiz çalışma aracı: akorlar, tuner, sap ve teori, günlük pratik, riff, looper, efektler ve gitar bakımı.</p>\n  <p><b>Geliştiren:</b> Burak Akovalı<br>© 2026 Burak Akovalı. Tüm hakları saklıdır.</p>\n  <p>Ücretsiz ve reklamsızdır. Kişisel veri toplamaz; ayarların yalnızca bu cihazda saklanır. Kaç kişinin kullandığını görmek için çerez kullanmayan, kişiyi tanımayan bir ziyaret sayacı kullanılır. Mikrofon sadece tuner, looper, Dinle ya da efekt laboratuvarındaki canlı giriş açıkken, cihaz içinde kullanılır. Looper'daki döngü yalnızca bellekte tutulur; dosyaya kaydedilmez. Dinle ve Backing track bölümlerinde seçtiğin ses ve MIDI dosyaları da cihazında işlenir. Hiçbir ses ya da dosya hiçbir yere gönderilmez.</p>\n  <p><b>İletişim:</b> <a href="mailto:mizrapp.destek@gmail.com">mizrapp.destek@gmail.com</a></p>\n  <p><a href="kosullar.html" target="_blank" rel="noopener">Kullanım koşulları</a> · <a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik politikası</a></p>\n  <p class="lic">Yazı tipleri: Bricolage Grotesque ve Atkinson Hyperlegible, SIL Open Font License (OFL) ile lisanslıdır. Nota simgeleri Bravura yazı tipinden alınmıştır (© Steinberg Media Technologies GmbH, OFL; VexFlow, MIT Lisansı). Ekranı açık tutma yedeği NoSleep.js (© Rich Tibbett, MIT Lisansı) medyasını kullanır.</p>\n  <button class="aclose" data-aclose="1">Kapat</button>`),
+      `<div class="ahead">${LOGO_SVG}<h2 id="aboutT">Mizrapp</h2><p class="ver">Sürüm 0.21.0</p></div>\n  <p>Gitar için hepsi bir arada, ücretsiz çalışma aracı: akorlar, tuner, sap ve teori, günlük pratik, riff, looper, efektler ve gitar bakımı.</p>\n  <p><b>Geliştiren:</b> Burak Akovalı<br>© 2026 Burak Akovalı. Tüm hakları saklıdır.</p>\n  <p>Ücretsiz ve reklamsızdır. Kişisel veri toplamaz; ayarların yalnızca bu cihazda saklanır. Kaç kişinin kullandığını görmek için çerez kullanmayan, kişiyi tanımayan bir ziyaret sayacı kullanılır. Mikrofon sadece tuner, looper, Dinle ya da efekt laboratuvarındaki canlı giriş açıkken, cihaz içinde kullanılır. Looper'daki döngü yalnızca bellekte tutulur; dosyaya kaydedilmez. Dinle ve Backing track bölümlerinde seçtiğin ses ve MIDI dosyaları da cihazında işlenir. Hiçbir ses ya da dosya hiçbir yere gönderilmez.</p>\n  <p><b>İletişim:</b> <a href="mailto:mizrapp.destek@gmail.com">mizrapp.destek@gmail.com</a></p>\n  <p><a href="kosullar.html" target="_blank" rel="noopener">Kullanım koşulları</a> · <a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik politikası</a></p>\n  <p class="lic">Yazı tipleri: Bricolage Grotesque ve Atkinson Hyperlegible, SIL Open Font License (OFL) ile lisanslıdır. Nota simgeleri Bravura yazı tipinden alınmıştır (© Steinberg Media Technologies GmbH, OFL; VexFlow, MIT Lisansı). Ekranı açık tutma yedeği NoSleep.js (© Rich Tibbett, MIT Lisansı) medyasını kullanır.</p>\n  <button class="aclose" data-aclose="1">Kapat</button>`),
     t.classList.add("on"));
   const e = t.querySelector(".aclose");
   e && e.focus();
@@ -5982,19 +5982,38 @@ function rfLogSave(t) {
   } catch (t) {}
 }
 function rfAll() {
+  const ders = drsLoad();
   return RF_LIB.map((t) => {
     const e = rfParse(t.txt);
     return { ...t, notes: e.notes, len: e.len };
-  }).concat(
-    rfUser().map((t) => ({
-      ...t,
-      user: !0,
-      len: Math.max(
-        16,
-        16 * Math.ceil(Math.max(...t.notes.map((t) => t.t + t.d), 1) / 16),
-      ),
-    })),
-  );
+  })
+    .concat(
+      ders
+        ? [
+            {
+              ...ders,
+              ders: !0,
+              len: Math.max(
+                16,
+                16 *
+                  Math.ceil(
+                    Math.max(...ders.notes.map((t) => t.t + t.d), 1) / 16,
+                  ),
+              ),
+            },
+          ]
+        : [],
+    )
+    .concat(
+      rfUser().map((t) => ({
+        ...t,
+        user: !0,
+        len: Math.max(
+          16,
+          16 * Math.ceil(Math.max(...t.notes.map((t) => t.t + t.d), 1) / 16),
+        ),
+      })),
+    );
 }
 function rfCur() {
   const t = rfAll();
@@ -6804,8 +6823,18 @@ function rfUI() {
           : rfStartBpm(e);
   let o =
     '<p class="hint" style="margin:0 0 12px">Bir riffi yavaştan başlayıp temiz çaldıkça hızlanarak çalış. Tab üzerindeki çizgi çalman gereken yeri, alttaki sap sıradaki notayı gösterir. Mikrofon açıksa her nota dinlenir: <b class="ok">yeşil</b> tam zamanında, <b class="mid">sarı</b> doğru ama erken ya da geç, <b class="bad">kırmızı</b> yanlış ya da kaçmış.</p>';
-  ((o += `<label class="fnkey" style="width:100%"><span>Riff</span><select data-rf="id" style="flex:1;min-width:0"><optgroup label="Hazır riffler">${t
-    .filter((t) => !t.user)
+  ((o += `<label class="fnkey" style="width:100%"><span>Riff</span><select data-rf="id" style="flex:1;min-width:0">${
+    t.some((t) => t.ders)
+      ? `<optgroup label="Ders alıştırması">${t
+          .filter((t) => t.ders)
+          .map(
+            (t) =>
+              `<option value="${t.id}"${t.id === e.id ? " selected" : ""}>${t.n}</option>`,
+          )
+          .join("")}</optgroup>`
+      : ""
+  }<optgroup label="Hazır riffler">${t
+    .filter((t) => !t.user && !t.ders)
     .map(
       (t) =>
         `<option value="${t.id}"${t.id === e.id ? " selected" : ""}>${t.n}</option>`,
@@ -6978,6 +7007,380 @@ function rfInput(t) {
       render()),
     !0)
   );
+}
+// ---- Ders alıştırması: teori bölümlerinin altındaki "Çalış" kartı ----
+// Her teori dersi, o an seçili olan içerikten (ton, gam, akor, kutu) otomatik
+// bir tab üretir. Tab, Riff çalışmasında açılıp tempo ve mikrofonla çalışılır.
+const DRS_TABS = {
+  temel: [["dogal", "Doğal sesler, 1. pozisyon"]],
+  neck: [["nota", "Notayı her telde bul"]],
+  iv: [["aralik", "Kökten aralıklar"]],
+  map: [["akor", "Akor sesleri yukarı-aşağı"]],
+  triad: [["cevrim", "Üst üç telde çevrimler"]],
+  gam: [
+    ["kutu", "Kutuyu yukarı-aşağı çal"],
+    ["uclu", "Üçlü atlamalar"],
+  ],
+  arp: [["arpej", "Arpeji yukarı-aşağı çal"]],
+  cof: [
+    ["tur", "Çember turu (kök sesler)"],
+    ["dizi", "Tonun akorları (I–IV–V–I)"],
+  ],
+  imza: [["tongam", "Tonun gamı, iki oktav"]],
+  yildiz: [["dizi", "Tonun akorları (I–vi–IV–V)"]],
+  armoni: [["dizi", "Akor dizisi arpej (I–vi–IV–V)"]],
+};
+function drsLoad() {
+  try {
+    const t = JSON.parse(localStorage.getItem("riffDers") || "null");
+    return t && t.id && Array.isArray(t.notes) && t.notes.length ? t : null;
+  } catch (t) {
+    return null;
+  }
+}
+function drsSave(riff) {
+  try {
+    localStorage.setItem("riffDers", JSON.stringify(riff));
+  } catch (t) {}
+}
+// Seçili alıştırma türü (bölüm başına)
+function drsKind(tab) {
+  const list = DRS_TABS[tab] || [];
+  const k = (st.drsK || {})[tab];
+  return list.some((x) => x[0] === k) ? k : list.length ? list[0][0] : "";
+}
+// Verilen ses sınıflarının (0-11) bir perde aralığındaki yerleri, pesten tize.
+// Aynı ses iki telde çıkarsa daha alçak perdedeki (üst teldeki) tutulur.
+function drsCands(pcs, lo, hi) {
+  const set = new Set(pcs),
+    byMidi = {};
+  for (let s = 0; s < 6; s++)
+    for (let f = Math.max(0, lo); f <= Math.min(22, hi); f++) {
+      const m = TUNING[s] + f;
+      if (!set.has(((m % 12) + 12) % 12)) continue;
+      if (!byMidi[m] || f < byMidi[m].f) byMidi[m] = { s: s, f: f, m: m };
+    }
+  return Object.values(byMidi).sort((a, b) => a.m - b.m);
+}
+// Bir sesin kalın E telindeki perdesi (0-11)
+function drsFret(pc, s) {
+  return (((pc - TUNING[s || 0]) % 12) + 12) % 12;
+}
+// Kökten köke yukarı, sonra aşağı
+function drsUpDown(c, rootPc) {
+  const isR = (n) => n.m % 12 === rootPc;
+  let a = c.findIndex(isR),
+    b = c.length - 1 - [...c].reverse().findIndex(isR);
+  (a < 0 || b <= a) && ((a = 0), (b = c.length - 1));
+  const up = c.slice(a, b + 1);
+  return up.concat(up.slice(0, -1).reverse());
+}
+// Notaları eşit süreyle (16'lık birimde d) sıraya diz
+function drsSeq(list, d) {
+  return list.map((n, i) => ({ t: i * d, s: n.s, f: n.f, d: d }));
+}
+// Bir akorun, verilen pencere içinde kökten başlayan sekizlik arpeji (1 ölçü)
+function drsChordBar(rootPc, ivs, lo, t0) {
+  const pcs = ivs.map((k) => (rootPc + I[k].s) % 12);
+  let c = drsCands(pcs, lo, lo + 4);
+  let r = c.findIndex((n) => n.m % 12 === rootPc);
+  r < 0 &&
+    ((c = drsCands(pcs, lo, lo + 5)),
+    (r = c.findIndex((n) => n.m % 12 === rootPc)));
+  const up = c.slice(Math.max(0, r), Math.max(0, r) + 5);
+  if (!up.length) return [];
+  const idx =
+    up.length >= 5
+      ? [0, 1, 2, 3, 4, 3, 2, 1]
+      : up.length === 4
+        ? [0, 1, 2, 3, 2, 1, 0, 1]
+        : [0, 1, 2, 1, 0, 1, 2, 1];
+  return idx.map((i, j) => {
+    const n = up[Math.min(i, up.length - 1)];
+    return { t: t0 + 2 * j, s: n.s, f: n.f, d: 2 };
+  });
+}
+function drsKeyChords(key, degs) {
+  const D = key.minor ? DIA_MIN : DIA_MAJ;
+  return degs.map((i) => {
+    const note = spell(key, i + 1, D.s[i]),
+      T = TYPES.find((x) => x.id === D.t[i]);
+    return { rn: D.r[i], pc: pcOf(note), T: T, sym: nn(note) + T.sym };
+  });
+}
+function drsProg(key, degs, title) {
+  const ch = drsKeyChords(key, degs),
+    b = drsFret(pcOf(key), 0),
+    lo = b > 9 ? b - 12 : Math.max(0, b - 1);
+  let notes = [];
+  ch.forEach(
+    (c, i) =>
+      (notes = notes.concat(
+        drsChordBar(c.pc, c.T.iv, Math.max(0, lo), 16 * i),
+      )),
+  );
+  const kn = nn(key) + (key.minor ? " minör" : " majör");
+  return {
+    n: `${title}: ${kn}, ${ch.map((c) => c.sym).join(" – ")}`,
+    sty: `${kn} tonunda ${ch.map((c) => c.rn).join(" – ")}. Her ölçüde bir akor: akoru bas, sesleri tek tek çal. Akorlar sapın aynı bölgesinde kalır.`,
+    bpm: 80,
+    notes: notes,
+  };
+}
+function drsScale(rootNote, scaleId, lo, width, label) {
+  const sd = scaleData(scaleId, rootNote),
+    c = drsCands(
+      sd.tones.map((x) => x.pc),
+      lo,
+      lo + width,
+    ),
+    seq = drsUpDown(c, sd.rootPc);
+  return {
+    n: label || `${sd.name} (${lo}. perde)`,
+    sty: `${sd.name}, ${lo === 0 ? "açık pozisyon" : lo + ". perde pozisyonu"}. Kökten başla, en tiz köke çık ve geri dön. Alternatif pena: aşağı-yukarı.`,
+    bpm: 80,
+    notes: drsSeq(seq, 2),
+  };
+}
+// Bölüm ve alıştırma türüne göre riff üretir
+function drsMake(tab, kind) {
+  const c = chord();
+  if ("temel" === tab) {
+    const r = drsScale(
+      { l: 0, a: 0 },
+      "major",
+      0,
+      3,
+      "Doğal sesler: Do majör, açık pozisyon",
+    );
+    return (
+      (r.sty =
+        "Diyez ve bemolsüz yedi doğal ses (Do Re Mi Fa Sol La Si), ilk üç perdede. Her notanın adını söyleyerek çal."),
+      r
+    );
+  }
+  if ("neck" === tab) {
+    const pc = pcOf(st.root),
+      up = [];
+    for (let s = 0; s < 6; s++) up.push({ s: s, f: drsFret(pc, s) });
+    const hi = up
+      .map((n) => ({ s: n.s, f: n.f + 12 <= 17 ? n.f + 12 : n.f }))
+      .reverse();
+    return {
+      n: `${nn(st.root)} notası her telde`,
+      sty: `Kalın telden ince tele her teldeki ilk ${nn(st.root)}, sonra sapın üst bölgesinde (12 perde yukarıda) geri dön. Çalarken notanın adını içinden söyle.`,
+      bpm: 70,
+      notes: drsSeq(up.concat(hi), 4),
+    };
+  }
+  if ("iv" === tab) {
+    const s0 = drsFret(c.rootPc, 0) >= 8 ? 1 : 0,
+      f0 = drsFret(c.rootPc, s0),
+      root = { s: s0, f: f0, m: TUNING[s0] + f0 },
+      lo = Math.max(0, f0 - 1),
+      notes = [];
+    let t = 0;
+    for (let k = 1; k <= 12; k++) {
+      const m = root.m + k,
+        opts = [];
+      for (let s = s0; s < 6; s++) {
+        const f = m - TUNING[s];
+        f >= lo && f <= lo + 5 && opts.push({ s: s, f: f });
+      }
+      const p = opts.sort((a, b) => a.f - b.f)[0] || { s: s0, f: f0 + k };
+      (notes.push(
+        { t: t, s: root.s, f: root.f, d: 2 },
+        { t: t + 2, s: p.s, f: p.f, d: 2 },
+      ),
+        (t += 4));
+    }
+    return {
+      n: `${nn(c.root)} kökünden 12 aralık`,
+      sty: `Önce kök (${nn(c.root)}), sonra yarım ses yarım ses artan aralık: küçük ikili, büyük ikili, küçük üçlü... oktava kadar. Her çiftin sesini dinle, aralığın adını söyle.`,
+      bpm: 70,
+      notes: notes,
+    };
+  }
+  if ("map" === tab || "arp" === tab) {
+    const bx = arpPositions(c),
+      sel =
+        "arp" === tab && "all" !== (st.abox || "all")
+          ? bx.find((b) => b.num === +st.abox)
+          : null,
+      b = sel || bx.find((b) => b.minF >= 0) || bx[0],
+      list = b.notes
+        .slice()
+        .sort((x, y) => x.p - y.p)
+        .map((n) => ({ s: n.i, f: n.f, m: n.p }));
+    return {
+      n: `${c.sym} arpeji, kutu ${b.num}`,
+      sty: `${c.sym} akorunun sesleri (${c.tones.map((x) => x.nn).join(", ")}) ${b.num}. kutuda pesten tize ve geri. Her notayı ayrı çal, sesler karışmasın.`,
+      bpm: 80,
+      notes: drsSeq(drsUpDown(list, c.rootPc), 2),
+    };
+  }
+  if ("triad" === tab) {
+    const pcs = c.tones.slice(0, 3).map((x) => x.pc),
+      shapes = [];
+    for (let f3 = 0; f3 <= 15; f3++)
+      for (let f4 = 0; f4 <= 15; f4++)
+        for (let f5 = 0; f5 <= 15; f5++) {
+          const fr = [f3, f4, f5],
+            ps = fr.map((f, i) => (TUNING[3 + i] + f) % 12);
+          if (new Set(ps).size < 3 || !ps.every((p) => pcs.includes(p)))
+            continue;
+          if (Math.max(...fr) - Math.min(...fr) > 3) continue;
+          shapes.push(fr);
+        }
+    shapes.sort((a, b) => Math.min(...a) - Math.min(...b));
+    const pick = [];
+    shapes.forEach((s) => {
+      const lo = Math.min(...s);
+      pick.length < 4 &&
+        !pick.some((p) => Math.min(...p) === lo) &&
+        pick.push(s);
+    });
+    const notes = [];
+    pick.forEach((fr, i) => {
+      const t0 = 16 * i;
+      [0, 1, 2, 1, 0, 1, 2, 1].forEach((k, j) =>
+        notes.push({ t: t0 + 2 * j, s: 3 + k, f: fr[k], d: 2 }),
+      );
+    });
+    return {
+      n: `${c.sym} triadı üst üç telde`,
+      sty: `${c.sym} triadının G, B ve ince e telindeki şekilleri, sapta yukarı doğru. Her ölçüde bir şekil: telleri tek tek çal, sonra bir sonraki şekle kay.`,
+      bpm: 70,
+      notes: notes,
+    };
+  }
+  if ("gam" === tab) {
+    const sd = scaleData(),
+      bx = scaleBoxes(sd),
+      b =
+        ("all" !== st.box && bx.find((x) => x.num === +st.box)) ||
+        bx.find((x) => x.minF >= 0) ||
+        bx[0],
+      list = b.notes
+        .slice()
+        .sort((x, y) => x.p - y.p)
+        .map((n) => ({ s: n.i, f: n.f, m: n.p }));
+    if ("uclu" === kind) {
+      const up = [],
+        down = [];
+      for (let i = 0; i + 2 < list.length; i++) up.push(list[i], list[i + 2]);
+      for (let i = list.length - 1; i - 2 >= 0; i--)
+        down.push(list[i], list[i - 2]);
+      return {
+        n: `${sd.name}, kutu ${b.num}: üçlü atlamalar`,
+        sty: `${sd.name} ${b.num}. kutuda, bir nota atlayarak: 1-3, 2-4, 3-5... yukarı, sonra aynı şekilde aşağı. Gamı ezberden çıkarıp ezgiye çevirir.`,
+        bpm: 70,
+        notes: drsSeq(up.concat(down), 2),
+      };
+    }
+    return {
+      n: `${sd.name}, kutu ${b.num}`,
+      sty: `${sd.name} ${b.num}. kutuda pesten tize ve geri. Alternatif pena: aşağı-yukarı. Kök sesleri vurgulayarak çal.`,
+      bpm: 80,
+      notes: drsSeq(list.concat(list.slice(0, -1).reverse()), 2),
+    };
+  }
+  if ("cof" === tab) {
+    if ("dizi" === kind) return drsProg(st.key, [0, 3, 4, 0], "Tonun akorları");
+    const start = st.key.minor
+        ? MIN.findIndex((x) => pcOf(x) === pcOf(st.key))
+        : MAJ.findIndex((x) => pcOf(x) === pcOf(st.key)),
+      ring = st.key.minor ? MIN : MAJ,
+      order = Array.from({ length: 12 }, (x, i) => ring[(start + i) % 12]),
+      seq = order.map((n) => {
+        const pc = pcOf(n),
+          f6 = drsFret(pc, 0);
+        return f6 <= 4 ? { s: 0, f: f6 } : { s: 1, f: drsFret(pc, 1) };
+      });
+    return {
+      n: `Beşli çember turu: ${order.slice(0, 4).map(nn).join(" ")}...`,
+      sty: `Çemberde saat yönünde 12 ton: ${order.map(nn).join(" ")}. Kökler kalın iki telde, ilk altı perdede. Her adım bir beşli yukarı; sırayı sesle ve elle öğren.`,
+      bpm: 70,
+      notes: drsSeq(seq, 4),
+    };
+  }
+  if ("imza" === tab) {
+    const k = IM_KEYS[imIdx()],
+      f = drsFret(pcOf(k), 0),
+      lo = Math.max(0, (f > 9 ? f - 12 : f) - 1);
+    return drsScale(k, "major", lo, 4, `${nn(k)} majör gamı`);
+  }
+  if ("yildiz" === tab) {
+    const i = ysIdx(st.ysKey),
+      k = MAJ[null === i ? 0 : i];
+    return drsProg({ l: k.l, a: k.a, minor: !1 }, [0, 5, 3, 4], "Ton yıldızı");
+  }
+  if ("armoni" === tab)
+    return drsProg(
+      st.key,
+      st.key.minor ? [0, 5, 2, 6] : [0, 5, 3, 4],
+      "Akor dizisi",
+    );
+  return null;
+}
+function drsCur() {
+  const tab = st.tab,
+    kind = drsKind(tab),
+    r = drsMake(tab, kind);
+  if (!r || !r.notes || !r.notes.length) return null;
+  const end = Math.max(...r.notes.map((n) => n.t + n.d));
+  return {
+    ...r,
+    id: "d-" + tab + "-" + kind,
+    ders: !0,
+    len: Math.max(16, 16 * Math.ceil(end / 16)),
+  };
+}
+function drsUI() {
+  const list = DRS_TABS[st.tab];
+  if (!list) return "";
+  let r;
+  try {
+    r = drsCur();
+  } catch (e) {
+    r = null;
+  }
+  if (!r)
+    return '<section class="card drs" id="drsCard"><h2 class="sub">Çalış</h2><p class="fd" style="margin:0">Bu seçim için tab oluşturulamadı. Üç ya da daha fazla sesli bir akor seçmeyi dene.</p></section>';
+  const keep = RFG,
+    w = Math.max(260, Math.min(document.documentElement.clientWidth - 72, 860));
+  let svg;
+  try {
+    svg = rfTabSVG(r, w);
+  } finally {
+    RFG = keep;
+  }
+  return `<section class="card drs" id="drsCard"><h2 class="sub">Çalış</h2><p class="fd" style="margin:0 0 10px">Bu dersin içeriğinden otomatik oluşturulan tab. Yukarıda seçtiğin ton, gam ya da akor değişince tab da değişir.</p>${
+    list.length > 1
+      ? `<div class="chips" style="margin-bottom:10px">${list.map(([k, n]) => `<button data-drsk="${k}" aria-pressed="${k === drsKind(st.tab)}">${n}</button>`).join("")}</div>`
+      : ""
+  }<p class="pick-label" style="margin:0 0 6px">${r.n}</p><div class="rftabw drstab">${svg}</div><p class="fd" style="margin:8px 0 0">${r.sty}${isAltTuning() ? " Tab şu anki akort düzenine göre yazıldı." : ""}</p><div class="actions"><button class="play" data-drs="go">${PLAY_ICON}Riff çalışmasında aç</button></div><p class="hint" style="margin:6px 0 0">Orada yavaş tempodan başlayıp hızlanabilir, mikrofonla doğru çalıp çalmadığını görebilirsin.</p></section>`;
+}
+function drsClick(el) {
+  const d = el.dataset;
+  if (d.drsk) {
+    ((st.drsK = { ...(st.drsK || {}), [st.tab]: d.drsk }), saveUI(), render());
+    return;
+  }
+  if ("go" === d.drs) {
+    const r = drsCur();
+    if (!r) return;
+    const { len, ...save } = r;
+    (drsSave(save),
+      RF.on && rfStop(!0),
+      (st.rfId = r.id),
+      (st.rfA = 1),
+      (st.rfB = 99),
+      (RF.hist = []),
+      saveUI(),
+      goTab("riff", !0),
+      window.scrollTo({ top: 0, behavior: "auto" }));
+  }
 }
 const DN = {
     on: !1,
@@ -11081,6 +11484,7 @@ function themeNext() {
     toast("Görünüm: " + THEME_HINT[st.theme]));
 }
 const UI_KEYS = [
+  "drsK",
   "rsp",
   "startPg",
   "lastTab",
@@ -12156,6 +12560,7 @@ function render() {
     "home" === st.tab && (r += homeUI()),
     "pratik" === st.tab && (r += prUI()),
     "defter" === st.tab && (r += sbUI()),
+    "teori" === navFind(st.tab).g.g && (r += drsUI()),
     rt.on && (r += bar()),
     [
       "home",
@@ -18892,7 +19297,7 @@ function drawerRender() {
             .join("")}</div></div>`,
       ).join(
         "",
-      )}</div><div class="dset"><button class="dtheme" data-theme-next="1" aria-label="Görünüm: ${THEME_HINT[st.theme]}. Değiştirmek için dokun.">${THEME_ICON[st.theme]}Görünüm: ${THEMES.find((t) => t[0] === st.theme)[1]}</button><button data-lefty="1" aria-pressed="${!!st.lefty}">Solak modu: ${st.lefty ? "açık" : "kapalı"}</button><button data-wake="1" aria-pressed="${!1 !== st.wake}">Ekranı açık tut: ${!1 !== st.wake ? "açık" : "kapalı"}</button><button data-startpg="1" aria-label="Açılışta: ${"home" === st.startPg ? "ana sayfa" : "kaldığım yer"}. Değiştirmek için dokun.">Açılışta: ${"home" === st.startPg ? "Ana sayfa" : "Kaldığım yer"}</button>${canInstall() ? '<button data-inst="1">📲 Ana ekrana ekle</button>' : ""}<button data-bk="out">⬇ Yedeğini indir</button><button data-bk="in">⬆ Yedeği geri yükle</button></div><div class="dfoot"><small>Mizrapp 0.20.1</small><button data-about="1">Hakkında</button></div>`));
+      )}</div><div class="dset"><button class="dtheme" data-theme-next="1" aria-label="Görünüm: ${THEME_HINT[st.theme]}. Değiştirmek için dokun.">${THEME_ICON[st.theme]}Görünüm: ${THEMES.find((t) => t[0] === st.theme)[1]}</button><button data-lefty="1" aria-pressed="${!!st.lefty}">Solak modu: ${st.lefty ? "açık" : "kapalı"}</button><button data-wake="1" aria-pressed="${!1 !== st.wake}">Ekranı açık tut: ${!1 !== st.wake ? "açık" : "kapalı"}</button><button data-startpg="1" aria-label="Açılışta: ${"home" === st.startPg ? "ana sayfa" : "kaldığım yer"}. Değiştirmek için dokun.">Açılışta: ${"home" === st.startPg ? "Ana sayfa" : "Kaldığım yer"}</button>${canInstall() ? '<button data-inst="1">📲 Ana ekrana ekle</button>' : ""}<button data-bk="out">⬇ Yedeğini indir</button><button data-bk="in">⬆ Yedeği geri yükle</button></div><div class="dfoot"><small>Mizrapp 0.21.0</small><button data-about="1">Hakkında</button></div>`));
 }
 function tuAuto() {
   if ("tuner" !== st.tab || tu.on || tu.userOff || tu.autoBusy) return;
@@ -19110,7 +19515,7 @@ function bkOut() {
   const e = new Date(),
     a = `mizrapp-yedek-${e.getFullYear() + "-" + String(e.getMonth() + 1).padStart(2, "0") + "-" + String(e.getDate()).padStart(2, "0")}.json`,
     n = JSON.stringify(
-      { app: "mizrapp", v: "0.20.1", t: e.toISOString(), data: t },
+      { app: "mizrapp", v: "0.21.0", t: e.toISOString(), data: t },
       null,
       1,
     ),
@@ -19366,6 +19771,10 @@ function playCurrent() {
     {
       const e = t.target.closest("[data-inv]");
       if (e) return ((st.inView = e.dataset.inv), saveUI(), void render());
+    }
+    {
+      const e = t.target.closest("[data-drs],[data-drsk]");
+      if (e) return void drsClick(e);
     }
     {
       const e = t.target.closest("[data-nkv]");
