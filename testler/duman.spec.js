@@ -32,6 +32,7 @@ test("ana sayfa hatasız açılıyor", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".navbar")).toBeVisible();
   await expect(page.locator("#app")).toContainText("mizrapp");
+  await expect(page.locator(".katki")).toContainText("Katkıda bulunanlar");
   expect(hatalar).toEqual([]);
 });
 

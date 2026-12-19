@@ -5801,13 +5801,13 @@ button.sm {
   }
 }
 
-.katki {
-  margin: 12px 0 0;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
-  font-size: 13px;
-  color: var(--muted);
+.katki ul {
+  margin: 0;
+  padding-left: 20px;
 }
-.katki b {
+.katki li {
+  margin: 4px 0;
+}
+.katki a {
   color: var(--ink);
 }
