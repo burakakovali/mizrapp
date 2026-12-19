@@ -11424,9 +11424,7 @@ function favAlt(t) {
       ? "met" === rt.on || "drum" === rt.on
       : "tun" === t && isAltTuning();
 }
-function quickSync() {
-  (QUICK.clear(), QUICK.add("tun"), st.favs.forEach((t) => QUICK.add(t)));
-}
+function quickSync() {}
 function topbarUI() {
   let t = '<div class="topbar fbar">';
   return (
@@ -11480,7 +11478,13 @@ function favMove(t, e) {
     a.join() !== st.favs.join() && favSet(a));
 }
 function favAddHint() {
-  (isWide() || navOpen(),
+  ((st.gopen = {}),
+    NAV.forEach((t) => (st.gopen[t.g] = !0)),
+    isWide() || !document.body.classList.contains("dopen")
+      ? isWide()
+        ? drRe()
+        : navOpen()
+      : drRe(),
     toast(
       isWide()
         ? "Soldaki menüde bir bölümün yanındaki ＋ ile ekle"
@@ -19283,12 +19287,13 @@ try {
 } catch (t) {}
 function favRowUI() {
   let t =
-    '<div class="dfavs"><div class="dfavhd"><b>Sık kullanılanlar</b><small>Üst çubukta görünür. Sürükleyerek sırala, ✓ ile çıkar.</small></div><div class="dfavrow">';
+    '<div class="dfavs"><div class="dfavhd"><b>Sık kullanılanlar</b><small>Üst çubukta görünür. Dokun: aç. Sürükle: sırala. ×: çıkar.</small></div><div class="dfavrow">';
   for (let e = 0; e < 3 - st.favs.length; e++)
-    t += '<span class="dfslot" aria-hidden="true">＋</span>';
+    t +=
+      '<button class="dfslot" data-favshow="1" aria-label="Kısayol ekle: bölümleri göster" title="Kısayol ekle">＋</button>';
   return (
     st.favs.forEach((e, a) => {
-      t += `<span class="dfchip" data-fchip="${e}" tabindex="0" aria-label="${navFind(e).n}: ${a + 1}. sıra. Sol ve sağ ok tuşlarıyla taşı.">${FAV_ICON[e] || ""}<span>${favName(e)}</span></span>`;
+      t += `<span class="dfchip" data-fchip="${e}" tabindex="0" aria-label="${navFind(e).n}: ${a + 1}. sıra. Açmak için Enter, taşımak için sol ve sağ ok tuşları.">${FAV_ICON[e] || ""}<span>${favName(e)}</span><button class="dfx" data-funfav="${e}" aria-label="${navFind(e).n}: kısayollardan çıkar" title="Kısayollardan çıkar">×</button></span>`;
     }),
     t + "</div></div>"
   );
@@ -19607,6 +19612,7 @@ function playCurrent() {
   if (a.dclose) navClose();
   else {
     if (a.themeNext) return (themeNext(), void drRe());
+    if (a.favshow) return void favAddHint();
     if (a.fav) favToggle(a.fav, e);
     else if (a.funfav) favToggle(a.funfav);
     else {
@@ -19708,7 +19714,7 @@ function playCurrent() {
         (a.c.style.transform = ""),
         !a.moved)
       )
-        return;
+        return void ("pointerup" === e.type && (navClose(), goTab(a.id, !0)));
       const n = a.cs.find((t) => t[0] === a.id)[1] + (e.clientX - a.x0);
       favMove(a.id, a.cs.filter((t) => t[0] !== a.id && t[1] < n).length);
     };
@@ -19716,6 +19722,12 @@ function playCurrent() {
       e.addEventListener("pointercancel", a),
       e.addEventListener("keydown", (t) => {
         const e = t.target.closest && t.target.closest(".dfchip");
+        if (e && "Enter" === t.key && t.target === e)
+          return (
+            t.preventDefault(),
+            navClose(),
+            void goTab(e.dataset.fchip, !0)
+          );
         if (!e || ("ArrowLeft" !== t.key && "ArrowRight" !== t.key)) return;
         t.preventDefault();
         const a = e.dataset.fchip;
@@ -20160,7 +20172,7 @@ function playCurrent() {
                             void window.scrollTo({ top: 0, behavior: "auto" })
                           );
                         if (n.quick)
-                          return void (st.tab === n.quick
+                          return void (st.tab === n.quick && QUICK.has(n.quick)
                             ? goTab(
                                 st.baseTab && !QUICK.has(st.baseTab)
                                   ? st.baseTab
