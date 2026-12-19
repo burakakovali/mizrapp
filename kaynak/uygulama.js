@@ -7032,7 +7032,7 @@ const DRS_TABS = {
 };
 // Öneriyle katkıda bulunanlar: bölüm anahtarı -> [ad, katkı]. İlgili bölümün altında gösterilir.
 const KATKI = {
-  drs: [["Burak K.", "derslerin altında otomatik tab ile çalışma fikri"]],
+  drs: [["Burak Kemha", "derslerin altında otomatik tab ile çalışma fikri"]],
 };
 function katkiUI(key) {
   const list = KATKI[key];
