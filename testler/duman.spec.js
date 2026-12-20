@@ -109,6 +109,7 @@ test("görünüm (tema) değiştirilebiliyor", async ({ page }) => {
 for (const [dosya, baslik] of [
   ["gizlilik.html", "Gizlilik"],
   ["kosullar.html", "Kullanım"],
+  ["claude.html", "Claude"],
 ]) {
   test(`${dosya} açılıyor`, async ({ page }) => {
     const hatalar = hatalariTopla(page);
@@ -127,5 +128,16 @@ test("yayınlanan dosya kaynak dosyalarla güncel", async () => {
   expect(
     uretilen === yayinlanan,
     "index.html kaynak/ ile uyuşmuyor: önce `npm run derle` çalıştır",
+  ).toBe(true);
+});
+
+test("Claude beceri paketi kaynak dosyayla güncel", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { beceriPaketi } = await import("../araclar/derle.mjs");
+  const uretilen = await beceriPaketi();
+  const yayinlanan = await readFile("mizrapp-gitar-ogretmeni.zip");
+  expect(
+    uretilen.equals(yayinlanan),
+    "beceri paketi kaynak/beceri/SKILL.md ile uyuşmuyor: önce `npm run derle` çalıştır",
   ).toBe(true);
 });
