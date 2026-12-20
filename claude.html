@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude için Mizrapp</title>
+<meta name="description" content="Mizrapp gitar öğretmeni becerisini indir, Claude'a yükle: akor, gam, makam ve pratik sorularına Mizrapp tarzında cevap alırsın.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:swap;font-weight:500;src:url(bricolage-grotesque-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:swap;font-weight:500;src:url(bricolage-grotesque-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:swap;font-weight:700;src:url(bricolage-grotesque-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:swap;font-weight:700;src:url(bricolage-grotesque-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:swap;font-weight:800;src:url(bricolage-grotesque-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:swap;font-weight:800;src:url(bricolage-grotesque-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-display:swap;font-weight:400;src:url(atkinson-hyperlegible-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-display:swap;font-weight:400;src:url(atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-display:swap;font-weight:700;src:url(atkinson-hyperlegible-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-display:swap;font-weight:700;src:url(atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--bg:#EEF1F2;--surface:#fff;--ink:#1A2229;--muted:#5B6870;--line:#D3DADE;--brass:#D39A22}
+@media (prefers-color-scheme:dark){:root{--bg:#12171B;--surface:#1A2127;--ink:#E5EAED;--muted:#93A0A8;--line:#2B353C}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 56px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+header svg{width:44px;height:44px;flex-shrink:0}
+header b{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:26px;letter-spacing:-.03em}
+h1{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:30px;line-height:1.15;margin:0 0 4px}
+h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:20px;margin:28px 0 6px}
+.date{color:var(--muted);margin:0 0 20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0}
+.card p{margin:0}
+ul{padding-left:22px}
+li{margin:4px 0}
+a{color:inherit}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0 24px}
+.en{color:var(--muted)}
+.en h2,.en h1{color:var(--ink)}
+.dl{display:inline-flex;align-items:center;gap:8px;background:var(--brass);color:#1A2229;font-weight:700;text-decoration:none;border-radius:10px;padding:12px 18px;margin:8px 0 4px}
+.dl:hover{filter:brightness(1.05)}
+.small{color:var(--muted);font-size:14px}
+ol{padding-left:22px}
+ol li{margin:6px 0}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="./" aria-label="Mizrapp ana sayfa" style="display:flex;align-items:center;gap:12px;text-decoration:none"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22.5" fill="#1A2229"/><path d="M22 12Q50 6 78 12Q94 14 88 28Q76 58 58 85Q50 97 42 85Q24 58 12 28Q6 14 22 12Z M60 34a10 10 0 1 0 -20 0a10 10 0 1 0 20 0Z" fill-rule="evenodd" fill="#D39A22" transform="translate(50 50) scale(0.66) translate(-50 -50)"/></svg><b>mizrapp</b></a></header>
+
+<h1>Claude için Mizrapp</h1>
+<p class="date">Mizrapp'ı yapay zekâ asistanı Claude'a gitar öğretmeni olarak ekle.</p>
+
+<div class="card"><p>Bu küçük paketi Claude'a yüklediğinde, ona gitarla ilgili bir şey sorduğunda Mizrapp'ın anlatım tarzıyla cevap verir: akor basışlarını tel tel gösterir, gamları ve Hicaz, Uşşak gibi makam dizilerini açıklar, sana günlük pratik planı hazırlar ve her cevabın sonunda konuyu canlı deneyebileceğin Mizrapp bölümünün bağlantısını ekler. Ücretsizdir.</p></div>
+
+<a class="dl" href="mizrapp-gitar-ogretmeni.zip" download>⬇ Beceriyi indir (zip)</a>
+<p class="small">Dosyayı açmana gerek yok; Claude'a olduğu gibi yükleyeceksin.</p>
+
+<h2>Claude'a nasıl eklenir?</h2>
+<ol>
+<li>Bilgisayarında <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> adresine gir ve hesabınla oturum aç. Ücretsiz hesapla da olur.</li>
+<li><b>Ayarlar › Yetenekler</b> (Settings › Capabilities) bölümünde <b>Kod çalıştırma ve dosya oluşturma</b> (Code execution and file creation) seçeneğinin açık olduğundan emin ol.</li>
+<li>Soldaki menüden <b>Plugins</b> bölümüne git, <b>Add</b> düğmesine bas ve <b>Upload plugin</b> seçeneğini seç. Menünde Plugins yerine <b>Customize</b> görüyorsan: Customize › Skills › <b>+</b> › Create skill › <b>Upload a skill</b>.</li>
+<li>İndirdiğin <b>mizrapp-gitar-ogretmeni.zip</b> dosyasını seç. Beceri listende görünür; açık olduğundan emin ol.</li>
+</ol>
+<p class="small">Claude'un menü adları zaman zaman değişebilir. Güncel adımlar için Claude'un kendi yardım sayfasına bakabilirsin: <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">Use skills in Claude</a>.</p>
+
+<h2>Nasıl kullanılır?</h2>
+<p>Yeni bir sohbet aç ve Claude'a gitarla ilgili sorunu normal bir şekilde sor. Beceriyi ayrıca çağırmana gerek yok. Örneğin:</p>
+<ul>
+<li>"Am akorunu nasıl basarım?"</li>
+<li>"A minör pentatonik gamı göster."</li>
+<li>"Hicaz dizisinde bir eşlik nasıl çalınır?"</li>
+<li>"Bana 20 dakikalık günlük pratik planı hazırla."</li>
+<li>"Kapo 3'te G şekli çalarsam hangi akor duyulur?"</li>
+</ul>
+<p>Örnek bir cevap şöyle başlar:</p>
+<pre>Am:  x 0 2 2 1 0
+     E A D G B e
+D teli 2. perde: orta parmak
+G teli 2. perde: yüzük parmağı
+B teli 1. perde: işaret parmağı</pre>
+
+<h2>Bilmen gerekenler</h2>
+<ul>
+<li>Beceri yalnızca Claude'a nasıl cevap vereceğini anlatan bir metindir; Mizrapp'tan ya da cihazından hiçbir bilgi göndermez.</li>
+<li>Sohbetlerin Claude'un kendi kurallarına tabidir; Mizrapp bu sohbetleri görmez.</li>
+<li>Beceriyi kendi kullanımın için indirip yükleyebilirsin. İçeriği <a href="kosullar.html">kullanım koşullarına</a> tabidir.</li>
+</ul>
+
+<h2>İletişim</h2>
+<p>Önerin ya da sorun varsa <a href="mailto:mizrapp.destek@gmail.com">mizrapp.destek@gmail.com</a> adresine yazabilirsin.</p>
+</div>
+</body>
+</html>
